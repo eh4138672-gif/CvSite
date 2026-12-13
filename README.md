@@ -96,16 +96,18 @@ The application uses IMemoryCache and the Decorator
 design pattern to reduce unnecessary GitHub API requests
 and improve response times.
 
-## Bonus Challenge
+## Bonus Challenge - Smart Cache Invalidation
 
-An activity-based cache invalidation mechanism
-is implemented using the GitHub Events API.
+The application implements an activity-based cache
+invalidation mechanism using the GitHub Events API.
 
-GitHub events may be delayed, so cache invalidation
-is not necessarily immediate.
+- Retrieves the latest GitHub user activity.
+- Compares the activity timestamp with the cached data timestamp.
+- Refreshes the portfolio when new activity is detected.
+- Returns cached data when no new activity is detected.
 
-Cache retrieval was tested successfully.
-Activity-based invalidation still requires final verification.
+This mechanism reduces unnecessary API requests
+and improves application performance.
 
 ## Security
 
